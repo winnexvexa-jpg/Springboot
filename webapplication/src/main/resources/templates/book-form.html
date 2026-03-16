@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container form-container">
+    <h1 th:text="${book.id} == null ? 'Add Book' : 'Edit Book'"></h1>
+
+    <form th:action="${formAction}" th:object="${book}" method="post">
+        <label>Title</label>
+        <input type="text" th:field="*{title}" required maxlength="20">
+
+        <label>Author</label>
+        <input type="text" th:field="*{author}" required>
+
+        <label>Available</label>
+        <select th:field="*{available}">
+            <option th:value="true">Yes</option>
+            <option th:value="false">No</option>
+        </select>
+
+        <label>Release Date</label>
+        <input type="date" th:field="*{releaseDate}">
+
+        <label>Price</label>
+        <input type="number" th:field="*{price}" step="0.01" min="0">
+
+        <div class="actions">
+            <button type="submit" class="btn">Save</button>
+            <a th:href="@{/books}" class="btn secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

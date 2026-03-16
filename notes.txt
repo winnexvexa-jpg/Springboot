@@ -1,0 +1,96 @@
+What is Springboot:- Spring boot is  framework that helps to uild java applications quickly without writing lots 
+of configrations 
+
+
+Core Concepts
+1)Bean :- The Bean is just a java object that spring create and it manages instead of us.
+2)dependency injection 
+3)component scanning
+
+
+Annotations:- 
+a)@SpringBootApplication :- Enables Auto-configarations of component scanning configuaration class.
+b)@RestController :- its used to Combine the Both @Controller + @ResponseBody
+c)@Controller :- Mvc Controller(it is usually return view names)
+d)@Service :- Business logic layer - Semantic marker
+e)@Repository :- used to Access data layer - enable exception translation.
+f)@Component :- Generic Spring Bean
+g)@Autowired / construtor :- dependency injections
+h)@Configaration :-Class that declares @Bean methods
+i)@Bean : - produces a spring managed bean
+j)@Value("${property}) :- injec external property value...
+
+Configuration :- IN Spring boot , configuration is a way to separate our logic from our data 
+ ==>defination:- configuration is te set of external instructions that tell your application how to behave in it 
+                 current environment.
+ ==> in springboot ,this primarly handles by the application.yml file
+ 
+ why do we use :- the main purpose of using configuration is ,portablity,security, efficiency
+ 1)portablility :- use the same code in our laptop/system,a testing server and the final cloud production server.
+ 2)security:- we dont want our database password sitting in a java file where everyone can see it in git/github 
+ 3)efficiency :- changing  value  in a yaml file and restating is much faster tahn seacrhing another 100 java files to find 
+ a hardcoded variable.
+ 
+ Restapi :- to communicate over a http/https servers using methods curd (get,delete,put,push,update etcc...) to perform operation .
+ http status code:- this all are servers code
+ 200 -> ok (get success)
+ 201 -> created (post success)
+ 204 -> no content (delete success)
+ 400 -> bad request (validations success)
+ 401 -> unauthorized (not logged in)
+ 403 -> forbidden (not allowed)
+ 404 -> not found (resource missing)
+ 500 -> server error (unexpected carsh)
+ 
+DTO :- (data transfer object)==> a simple object used to transfer data between layer or client to server..
+==> why used means to prevent exposing dtabase structure directly to client and allows to control exactly whats data is requested..
+respository:- an interface that provides database methods for an entity .spring data jpa automatically implements it.
+why we used:- you dont need write sql or implements sql in it.spring generates everything from methods names.
+service:- a class that contains all business logic .its will between controller and repository
+==> used to keep controller thin and focused on http handalling. reusable and tesable the logic here.
+controller:- a class that handles incoming http request and send back responses.
+
+
+
+Springboot Straters :- 
+what is starter :- it is a pre-packaged bundle of maven/gradle dependecies.
+==> before startes, if we want to build the restapi we have to find and add the spring web,jackson-datatype, etcc and derveral libraries...
+   ==> to make sure the version also compatable..
+==> with starter :- we just need to add one line and springboot handdles all the transitive dependencied and version management for us... 
+
+		Syntax:- 
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+starter reference:-
+
+	startes 					          	libraries include 									purpose
+	
+1)spring-boot-starter :-               springcore logging,yaml support 			   base starter ==>all others depondes on this
+2)spring-boot-starter-web :-           spring mvc,tomcat,jackson                    build restapi's nd web pages
+3)spring-boot-starter-data-jpa:-       hibernate,spring data,hikaricp,jdbc 		   databse orm ,with jpa
+4)spring-boot-starter-security 		   spring security bcrypt 							authorizatio and authentication.
+5)spring-boot-starter-test             junit5,mockito,assetj,mockmvc               unit and integration testing 
+6)spring-boot-starter-validation       hiberate validator, jakarta,validtion       input validation (bean validation api)
+7)spring-boot-starter-actuator         spring actuator,micrometer                     health checks,metrics,monitoring 
+8)spring-boot-starter-thymeleaf        thymeleaf,template engine 				  server side html rendering 
+9)spring-boot-starter-mail              javamail,spring mail                         sending emails via smtp
+10)spring-boot-starter-cache 		     spring cache abstraction  					  caching with @cacheable
+11)spring-boot-starter-app                aspectj,spring aop                           aspect-orieted programming 
+12)spring-boot-starter-websocket          websocket stomp                                real time bidirectional communiction
+13)spring-boot-starter-amqp                spring amqp ,rabbitmq client                  message queues with rabbit mq
+14)spring-boot-starter-data-mongodb         springdata mongodb driver                    mongo ,nosql databse
+15)spring-boot-starter-data-redis           lettuce redis client,springdata redis        redis chache/database
+			
+		
+What is jpa(java persistence api)
+==> it is a specificatio that let you and retrieve java objects to/from a databse without writing sql quaries...
+why we used jpa 
+==> without jpa :-
+           insert into studens values(.....)
+==> with jpa :-
+		   studentRespository.save(student)
+
+
